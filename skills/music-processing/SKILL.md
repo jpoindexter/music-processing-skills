@@ -14,6 +14,7 @@ Resolve this skill's real folder through any symlink. Run `python3 scripts/run.p
 
 | Job | Flow |
 |---|---|
+| Quiet output or a suspected gain change | levels |
 | Unknown BPM or ambiguous pulse level | tempo |
 | Beat timing and bar phase against a reference | sync |
 | Compact track and library displays | previews |
@@ -23,6 +24,8 @@ Resolve this skill's real folder through any symlink. Run `python3 scripts/run.p
 | Map corresponding positions across performances | align |
 | Compare harmonic and percussive components | separate |
 | Check a symbolic import | midi |
+
+For a level mismatch use `lab gain-chain` on dBFS readings from consecutive taps. With time-aligned linear samples use `lab gain-residual` to test the gain-only explanation. Digital measurements cannot establish loudness at the speakers.
 
 Use `lab autocorrelation-tempogram` to rank candidate periods from onset strengths. Use `timing` when you have a tempo prior and reference timestamps.
 

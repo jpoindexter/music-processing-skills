@@ -1,3 +1,3 @@
-from . import alignment, foundations, periods, retrieval, rhythm
+from . import alignment, foundations, levels, periods, retrieval, rhythm
 
-LABS = {**foundations.LABS, **periods.LABS, **alignment.LABS, **rhythm.LABS, **retrieval.LABS}
+LABS = {**foundations.LABS, **levels.LABS, **periods.LABS, **alignment.LABS, **rhythm.LABS, **retrieval.LABS}

@@ -1,5 +1,6 @@
 """Targeted checks for public entry points and a disposable installation."""
 import json
+from math import isclose
 from pathlib import Path
 import subprocess
 import sys
@@ -32,9 +33,19 @@ for query, skill in {
     "waveform preview": "waveform-overview",
     "phase based onset detection": "phase-onsets",
     "key detection": "key-context",
+    "quiet master volume": "gain-chain",
     "beat drift": "beat-grid-audit",
 }.items():
     require(call(runner, "find", query).split()[0] == "fmp-" + skill, query)
+trace = dict(peaks_dbfs=[-3, -9, -9], expected_db=[-6, 0], tolerance_db=0.1)
+levels = json.loads(call(runner, "lab", "gain-chain", "-", payload=trace))["result"]
+require(levels["first_mismatch"] is None and levels["net_db"] == -6, "intentional attenuation")
+wave = dict(reference=[1, -1], output=[1, 1])
+fit = json.loads(call(runner, "lab", "gain-residual", "-", payload=wave))["result"]
+require(fit["gain"] == 0 and isclose(fit["relative_residual"], 1, rel_tol=1e-12),
+        "Equal RMS does not prove equal waveforms")
+call(runner, "lab", "gain-residual", "-", payload=dict(reference=[0], output=[1]), expected=2)
+
 pulse = dict(novelty=[1, 0, 0, 0, 0] * 4, hop_ms=100, min_bpm=60, max_bpm=180)
 peaks = json.loads(call(runner, "lab", "autocorrelation-tempogram", "-", payload=pulse))
 require([p["bpm"] for p in peaks["result"]["candidates"]] == [120, 60], "pulse ambiguity")
@@ -64,4 +75,4 @@ with TemporaryDirectory() as here:
     require("## Check" in call(entry, "show", "pitch-frequency"), "missing instructions")
     call(install, "--root", dest, "--remove")
     require(not list(dest.iterdir()), "stale links")
-print("Routing, timing, invalid data, install, collision and removal checks passed.")
+print("Routing, timing, mixer levels, invalid data, install, collision and removal checks passed.")

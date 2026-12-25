@@ -14,6 +14,7 @@ AREAS = ["Events, pitch and waveforms", "Sampling and spectra", "Alignment and s
          "Sections and repeats", "Harmony and chord models", "Onsets, tempo and beat tracking",
          "Recording search and library identity", "Source separation and melody"]
 FLOWS = {
+    "levels": "level-units gain-chain signal-clock gain-residual mono-fold",
     "tempo": "spectral-onsets autocorrelation-tempogram fourier-tempogram pulse-levels tempo-trajectory beat-path beat-grid-audit",
     "sync": "signal-clock stft-clock spectral-onsets pulse-levels tempo-trajectory beat-path beat-grid-audit downbeat-phase",
     "previews": "signal-clock mono-fold waveform-overview spectrogram-scale stft-clock",
@@ -28,6 +29,9 @@ FLOWS = {
     "identify": "fingerprint-calibration spectral-fingerprints fingerprint-index landmark-pairs fingerprint-offset",
 }
 HINTS = {
+    "spectrum-energy": "parseval power weighting real spectrum",
+    "gain-chain": "quiet output low volume master level loss attenuation gain staging",
+    "gain-residual": "polarity inversion null test gain matching waveform difference",
     "autocorrelation-tempogram": "periodicity lag autocorrelation estimate bpm novelty peaks",
     "ranking-ties": "tied rank cutoff ranking ties",
     "interference": "pulsating bass amplitude beating tones",

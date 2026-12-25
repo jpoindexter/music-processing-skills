@@ -1,6 +1,6 @@
 # Music Processing Skills
 
-Diagnose a beat grid, verify a moved track before relinking it, build a waveform preview, or measure the quality of a song search. This toolkit pairs **152 task-specific skills** with a local runner, **12 workflows** and **18 numerical labs**. Use it from a terminal or an agent that reads SKILL.md files.
+Diagnose a beat grid, verify a moved track before relinking it, build a waveform preview, or measure the quality of a song search. This toolkit pairs **181 task-specific skills** with a local runner, **13 workflows** and **20 numerical labs**. Use it from a terminal or an agent that reads SKILL.md files.
 
 [Browse all procedures](CATALOG.md) · [Read the dispatcher](skills/music-processing/SKILL.md) · [See the source and coverage notes](COVERAGE.md)
 
@@ -44,11 +44,22 @@ JSON
 
 The strongest candidate is **120 BPM**. Half-time at 60 BPM also fits. The raw sum favors periods with more overlapping samples. Compare the reported means and check accents across several windows before choosing a pulse level. Flat input has no timing evidence.
 
+## Trace a quiet mixer without playing audio
+
+Run `python3 run.py flow levels` for the measurement procedure. For one isolated signal, collect sample peaks in dBFS from the same interval at successive taps. Enter the expected signed gain in dB between each pair of taps.
+
+```sh
+python3 run.py lab gain-chain '{"peaks_dbfs":[-3,-9,-9],"expected_db":[0,0],"tolerance_db":0.1}'
+python3 run.py lab gain-residual '{"reference":[1,-1],"output":[1,1]}'
+```
+
+The first command locates an unexplained 6 dB drop at transition 1. Set `expected_db` to `[-6,0]` and the discrepancy disappears. The second command uses aligned linear samples. Its output has the same RMS as the reference, but a gain change alone cannot account for it. The relative residual is approximately 1. A silent reference is rejected, and silence at the output gives a null residual fraction. These checks cannot establish speaker loudness.
+
 ## Choose the job
 
 | Command | What it does |
 |---|---|
-| `python3 run.py list --chapter 6` | Browse one topic. Omit the chapter to list all 152. |
+| `python3 run.py list --chapter 6` | Browse one topic. Omit the chapter to list all 181. |
 | `python3 run.py find "relink a moved track"` | Rank up to five procedures using English keywords. Inspect the selected procedure before applying it. |
 | `python3 run.py show duplicate-relink` | Read the steps, worked check, failure case, expected output and source location. |
 | `python3 run.py flow relink` | Print an ordered checklist and the evidence to collect at each step. |
@@ -56,7 +67,7 @@ The strongest candidate is **120 BPM**. Half-time at 60 BPM also fits. The raw s
 | `python3 run.py lab fingerprint-offset` | Run a checked example and print its input shape, assumptions and result. |
 | `python3 run.py lab pitch-frequency '{"hz":220,"a4_hz":440}'` | Calculate a pitch from supplied measurements. Use `-` for JSON on stdin. |
 
-Available workflows are `tempo`, `sync`, `previews`, `relink`, `key`, `crates`, `phrases`, `align`, `chords`, `separate`, `midi` and `identify`. For example, use `relink` to distinguish a moved original from an edit that only shares an intro. Keep the old reference until the verification supports a safe replacement.
+Available workflows are `levels`, `tempo`, `sync`, `previews`, `relink`, `key`, `crates`, `phrases`, `align`, `chords`, `separate`, `midi` and `identify`. For example, use `relink` to distinguish a moved original from an edit that only shares an intro. Keep the old reference until the verification supports a safe replacement.
 
 ## Use with Codex or Claude Code
 
