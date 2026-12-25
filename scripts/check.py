@@ -70,6 +70,13 @@ with TemporaryDirectory() as here:
     call(install, "--root", dest)
     call(install, "--root", dest, "--check")
     entry = dest / "music-processing" / "scripts" / "run.py"
+    result = call(entry, "section", "2.1.1")
+    require("Cited: fmp-phase-delay" in result and "Related: fmp-sample-integral" in result
+            and "§2.1.2 ·" not in result, "section scope and provenance")
+    call(entry, "section", "2.1.10", expected=2)
+    probe = dict(hz=100, cycles=0.25, min_ms=-2.5, max_ms=7.5)
+    delays = json.loads(call(entry, "lab", "phase-delay", "-", payload=probe))["result"]
+    require(delays["delays_ms"] == [-2.5, 7.5], "signed inclusive endpoints")
     require("fmp-autocorrelation-tempogram" in call(entry, "flow", "tempo"), "tempo flow")
     require("fmp-beat-grid-audit" in call(entry, "flow", "sync"), "sync flow")
     require("## Check" in call(entry, "show", "pitch-frequency"), "missing instructions")

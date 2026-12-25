@@ -9,6 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from labs import LABS, timing
+from section_map import lookup, section_map
 
 AREAS = ["Events, pitch and waveforms", "Sampling and spectra", "Alignment and synchronization",
          "Sections and repeats", "Harmony and chord models", "Onsets, tempo and beat tracking",
@@ -29,6 +30,8 @@ FLOWS = {
     "identify": "fingerprint-calibration spectral-fingerprints fingerprint-index landmark-pairs fingerprint-offset",
 }
 HINTS = {
+    "phase-delay": "phase delay cycles milliseconds possible delays",
+    "phasor-sum": "coherent amplitude phasor sum destructive interference",
     "spectrum-energy": "parseval power weighting real spectrum",
     "gain-chain": "quiet output low volume master level loss attenuation gain staging",
     "gain-residual": "polarity inversion null test gain matching waveform difference",
@@ -123,6 +126,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="mode", required=True)
     sub.add_parser("list").add_argument("--chapter", type=int, choices=range(1, 9))
+    sub.add_parser("section", help="find cited and related procedures by number").add_argument("number")
     sub.add_parser("labs")
     sub.add_parser("find").add_argument("query", nargs="+")
     sub.add_parser("show").add_argument("skill")
@@ -149,7 +153,11 @@ def main():
                 output = compute(skill_id(args.skill), raw)
             print(json.dumps(output, indent=2, allow_nan=False))
             return
+        if args.mode == "section":
+            print(lookup(rows, args.number))
+            return
         if args.mode == "check":
+            section_map(rows)
             if timing.analyze(timing.EXAMPLE)["estimated_ms"] != timing.EXAMPLE["reference_ms"]:
                 raise ValueError("Timing pipeline shifted the event clock")
             for sid, r in rows.items():

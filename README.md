@@ -1,8 +1,8 @@
 # Music Processing Skills
 
-Diagnose a beat grid, verify a moved track before relinking it, build a waveform preview, or measure the quality of a song search. This toolkit pairs **181 task-specific skills** with a local runner, **13 workflows** and **20 numerical labs**. Use it from a terminal or an agent that reads SKILL.md files.
+Diagnose a beat grid, verify a moved track before relinking it, build a waveform preview, or measure the quality of a song search. This toolkit pairs **200 task-specific skills** with a local runner, **13 workflows** and **22 numerical labs**. Use it from a terminal or an agent that reads SKILL.md files.
 
-[Browse all procedures](CATALOG.md) · [Read the dispatcher](skills/music-processing/SKILL.md) · [See the source and coverage notes](COVERAGE.md)
+[Browse all procedures](CATALOG.md) · [Find a section](SECTIONS.md) · [Read the dispatcher](skills/music-processing/SKILL.md) · [See the source and coverage notes](COVERAGE.md)
 
 ## Start in a terminal
 
@@ -55,13 +55,26 @@ python3 run.py lab gain-residual '{"reference":[1,-1],"output":[1,1]}'
 
 The first command locates an unexplained 6 dB drop at transition 1. Set `expected_db` to `[-6,0]` and the discrepancy disappears. The second command uses aligned linear samples. Its output has the same RMS as the reference, but a gain change alone cannot account for it. The relative residual is approximately 1. A silent reference is rejected, and silence at the output gives a null residual fraction. These checks cannot establish speaker loudness.
 
+## Look up a book section
+
+The [section map](SECTIONS.md) has 252 numbered entries from the 2015 edition. A **cited** skill names that section as its basis. A **related** route points to a useful procedure based on a different section. A group opens its children. The runner requires no book files.
+
+```sh
+python3 run.py section 2.1.1
+python3 run.py show phase-delay
+python3 run.py lab phase-delay '{"hz":100,"cycles":-0.25,"min_ms":0,"max_ms":15}'
+```
+
+The example returns **2.5 and 12.5 ms**. They differ by exactly one cycle at 100 Hz. To tell them apart, check another frequency or an independent attack time from the same signal. Two unrelated tracks can have different bass phases even with aligned beats.
+
 ## Choose the job
 
 | Command | What it does |
 |---|---|
-| `python3 run.py list --chapter 6` | Browse one topic. Omit the chapter to list all 181. |
+| `python3 run.py list --chapter 6` | Browse one topic. Omit the chapter to list all 200. |
 | `python3 run.py find "relink a moved track"` | Rank up to five procedures using English keywords. Inspect the selected procedure before applying it. |
 | `python3 run.py show duplicate-relink` | Read the steps, worked check, failure case, expected output and source location. |
+| `python3 run.py section 6.3` | Show cited and related procedures under a numbered section. |
 | `python3 run.py flow relink` | Print an ordered checklist and the evidence to collect at each step. |
 | `python3 run.py labs` | List executable calculations. The remaining procedures are instructions. |
 | `python3 run.py lab fingerprint-offset` | Run a checked example and print its input shape, assumptions and result. |
@@ -90,7 +103,7 @@ The companion [use dispatcher](https://github.com/jpoindexter/use-skill) can rou
 
 ## Contribute
 
-Each procedure lives in its own folder under [skills](skills). Keep the trigger specific, document units, add an independent counterexample and state what the result cannot establish. Numerical labs use small input dictionaries and expected outputs. Add a focused check, then run the following checks.
+Each procedure lives in its own folder under [skills](skills). Keep the trigger specific, document units, add an independent counterexample and state what the result cannot establish. Section numbers, starting pages and related routes live in `sections.tsv`. Keep a single primary section in each skill. Remove a related route when a direct citation replaces it. Regenerate both indexes with the catalog command below. Numerical labs use small input dictionaries and expected outputs. Add a focused check, then run the following checks.
 
 ```sh
 python3 scripts/catalog.py
