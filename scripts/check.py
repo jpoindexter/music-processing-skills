@@ -35,6 +35,11 @@ for query, skill in {
     "beat drift": "beat-grid-audit",
 }.items():
     require(call(runner, "find", query).split()[0] == "fmp-" + skill, query)
+pulse = dict(novelty=[1, 0, 0, 0, 0] * 4, hop_ms=100, min_bpm=60, max_bpm=180)
+peaks = json.loads(call(runner, "lab", "autocorrelation-tempogram", "-", payload=pulse))
+require([p["bpm"] for p in peaks["result"]["candidates"]] == [120, 60], "pulse ambiguity")
+pulse["novelty"] = [1] * 20
+call(runner, "lab", "autocorrelation-tempogram", "-", payload=pulse, expected=2)
 example = json.loads(call(runner, "timing"))["inputs"]
 example["first_frame_ms"] += 17
 scores = json.loads(call(runner, "timing", "-", payload=example))["result"]["evaluation"]
@@ -54,6 +59,7 @@ with TemporaryDirectory() as here:
     call(install, "--root", dest)
     call(install, "--root", dest, "--check")
     entry = dest / "music-processing" / "scripts" / "run.py"
+    require("fmp-autocorrelation-tempogram" in call(entry, "flow", "tempo"), "tempo flow")
     require("fmp-beat-grid-audit" in call(entry, "flow", "sync"), "sync flow")
     require("## Check" in call(entry, "show", "pitch-frequency"), "missing instructions")
     call(install, "--root", dest, "--remove")

@@ -14,7 +14,8 @@ Resolve this skill's real folder through any symlink. Run `python3 scripts/run.p
 
 | Job | Flow |
 |---|---|
-| Tempo, beat timing, bar phase | sync |
+| Unknown BPM or ambiguous pulse level | tempo |
+| Beat timing and bar phase against a reference | sync |
 | Compact track and library displays | previews |
 | Locate moved recordings or confirm an excerpt | relink or identify |
 | Estimate tonal center or decode a chord sequence | key or chords |
@@ -22,5 +23,7 @@ Resolve this skill's real folder through any symlink. Run `python3 scripts/run.p
 | Map corresponding positions across performances | align |
 | Compare harmonic and percussive components | separate |
 | Check a symbolic import | midi |
+
+Use `lab autocorrelation-tempogram` to rank candidate periods from onset strengths. Use `timing` when you have a tempo prior and reference timestamps.
 
 For two already playing decks, compare output onsets and displayed beats independently. If installed, `dj-beat-alignment` can check paired observations. For an audio-thread stall or static level loss use the corresponding audio engineering diagnostic instead. This collection neither plays audio nor establishes device or listening acceptance.

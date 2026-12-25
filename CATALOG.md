@@ -2,7 +2,7 @@
 
 Rows link to the actual instructions. PDF numbers are viewer indices in the 509-page 2015 file. Use the section number across printings. A lab is a small executable example, not a full product.
 
-## 1. Events, pitch and waveforms (12)
+## 1. Events, pitch and waveforms (15)
 
 | Procedure | Section | PDF | Lab |
 |---|---|---|---|
@@ -18,8 +18,11 @@ Rows link to the actual instructions. PDF numbers are viewer indices in the 509-
 | [Choose a level measurement](skills/fmp-level-units/SKILL.md) | 1.3.3 | 50–52 |  |
 | [Compare timbre over time](skills/fmp-timbre-profile/SKILL.md) | 1.3.4 | 52–55 |  |
 | [Choose a music representation](skills/fmp-representation/SKILL.md) | 1.4 | 56–58 |  |
+| [Separate acoustic delay from transport timing](skills/fmp-propagation-delay/SKILL.md) | 1 | 62–62 |  |
+| [Estimate pitch from cycle spacing](skills/fmp-period-from-wave/SKILL.md) | 1 | 62–63 |  |
+| [Compare equal octave divisions](skills/fmp-tuning-division/SKILL.md) | 1 | 62–63 |  |
 
-## 2. Sampling and spectra (20)
+## 2. Sampling and spectra (24)
 
 | Procedure | Section | PDF | Lab |
 |---|---|---|---|
@@ -43,8 +46,12 @@ Rows link to the actual instructions. PDF numbers are viewer indices in the 509-
 | [Diagnose spectral leakage](skills/fmp-spectral-leakage/SKILL.md) | 2.5.1.2 | 122–125 |  |
 | [Choose spectrogram resolution](skills/fmp-spectrogram-scale/SKILL.md) | 2.5.2 | 123–127 |  |
 | [Align STFT frames to playback](skills/fmp-stft-clock/SKILL.md) | 2.5.3.1 | 127–129 | yes |
+| [Budget short-time transform calls](skills/fmp-fft-workload/SKILL.md) | 2 | 135–139 | yes |
+| [Detect nonlinear gain staging](skills/fmp-quantizer-linearity/SKILL.md) | 2 | 136–136 |  |
+| [Distinguish acoustic beating from beat drift](skills/fmp-interference/SKILL.md) | 2 | 137–138 | yes |
+| [Investigate spectrogram edge stripes](skills/fmp-stft-edge-artifacts/SKILL.md) | 2 | 139–139 |  |
 
-## 3. Alignment and synchronization (15)
+## 3. Alignment and synchronization (20)
 
 | Procedure | Section | PDF | Lab |
 |---|---|---|---|
@@ -54,7 +61,9 @@ Rows link to the actual instructions. PDF numbers are viewer indices in the 509-
 | [Correct fractional tuning offsets](skills/fmp-calibrate-tuning/SKILL.md) | 3.1.2.1 | 152–153 |  |
 | [Align a global transposition](skills/fmp-rotate-chroma/SKILL.md) | 3.1.2.2 | 153–154 |  |
 | [Select frame costs for synchronization](skills/fmp-build-alignment-cost/SKILL.md) | 3.2.1 | 156–159 |  |
+| [Validate an imported DTW path](skills/fmp-validate-dtw-path/SKILL.md) | 3.2.1.1 | 159–160 |  |
 | [Recover a full dynamic time warping path](skills/fmp-global-dtw/SKILL.md) | 3.2.1.3 | 162–165 | yes |
+| [Charge intermediate cells in compound DTW steps](skills/fmp-compound-dtw-steps/SKILL.md) | 3.2.2.1 | 166–167 |  |
 | [Control local stretching in DTW](skills/fmp-constrain-dtw-steps/SKILL.md) | 3.2.2.1 | 166–168 |  |
 | [Bound a global alignment corridor](skills/fmp-band-dtw/SKILL.md) | 3.2.2.3 | 168–169 |  |
 | [Refine coarse alignments at full resolution](skills/fmp-multiscale-dtw/SKILL.md) | 3.2.2.4 | 169–170 |  |
@@ -63,8 +72,11 @@ Rows link to the actual instructions. PDF numbers are viewer indices in the 509-
 | [Derive tempo from aligned beat positions](skills/fmp-aligned-tempo/SKILL.md) | 3.3.2 | 176–178 |  |
 | [Resolve jumps in score alignment](skills/fmp-repeat-navigation/SKILL.md) | 3.4.3 | 182–183 |  |
 | [Stress-test causal score following](skills/fmp-test-score-following/SKILL.md) | 3.4.3 | 182–183 |  |
+| [Choose FFT length for pitch bin resolution](skills/fmp-pitch-bin-resolution/SKILL.md) | 3 | 189–189 |  |
+| [Count equally optimal DTW alignments](skills/fmp-count-dtw-ties/SKILL.md) | 3 | 189–190 |  |
+| [Measure edit distance between symbolic event lists](skills/fmp-edit-distance/SKILL.md) | 3 | 191–191 |  |
 
-## 4. Sections and repeats (17)
+## 4. Sections and repeats (19)
 
 | Procedure | Section | PDF | Lab |
 |---|---|---|---|
@@ -85,13 +97,16 @@ Rows link to the actual instructions. PDF numbers are viewer indices in the 509-
 | [Score boundaries without duplicate credit](skills/fmp-evaluate-boundaries/SKILL.md) | 4.5.4 | 245–246 | yes |
 | [Evaluate a representative excerpt against alternatives](skills/fmp-evaluate-thumbnail/SKILL.md) | 4.5.5 | 246–249 |  |
 | [Measure disagreement among structure annotations](skills/fmp-audit-structure-references/SKILL.md) | 4.6.4 | 253–254 |  |
+| [Estimate the work of an exhaustive fitness scape plot](skills/fmp-estimate-scape-work/SKILL.md) | 4 | 260–260 |  |
+| [Handle gaps in section labels before scoring](skills/fmp-section-label-gaps/SKILL.md) | 4 | 261–261 |  |
 
-## 5. Harmony and chord models (15)
+## 5. Harmony and chord models (18)
 
 | Procedure | Section | PDF | Lab |
 |---|---|---|---|
 | [Check partial alignment](skills/fmp-interval-coincidence/SKILL.md) | 5.1.1.2 | 264–268 |  |
 | [Score triads from chroma](skills/fmp-chord-templates/SKILL.md) | 5.2.1 | 268–282 | yes |
+| [Identify a triad inversion](skills/fmp-chord-inversion/SKILL.md) | 5.1.2.2 | 270–271 |  |
 | [Compare plausible keys](skills/fmp-key-context/SKILL.md) | 5.1.2.5 | 271–278 |  |
 | [Grade chord annotations](skills/fmp-chord-evaluation/SKILL.md) | 5.2.2.2 | 282–285 |  |
 | [Explain competing chord labels](skills/fmp-chord-ambiguity/SKILL.md) | 5.2.3 | 285–291 |  |
@@ -105,8 +120,10 @@ Rows link to the actual instructions. PDF numbers are viewer indices in the 509-
 | [Reestimate hidden state parameters](skills/fmp-hmm-reestimate/SKILL.md) | 5.3.3.3 | 310–312 |  |
 | [Choose chord emission models](skills/fmp-chord-emissions/SKILL.md) | 5.3.4.1 | 312–313 |  |
 | [Isolate chord persistence](skills/fmp-chord-transitions/SKILL.md) | 5.3.4.2 | 313–318 |  |
+| [Audit interval complements across tunings](skills/fmp-interval-complement/SKILL.md) | 5 | 325–325 |  |
+| [Calibrate chord dwell time](skills/fmp-chord-dwell/SKILL.md) | 5 | 326–326 |  |
 
-## 6. Onsets, tempo and beat tracking (15)
+## 6. Onsets, tempo and beat tracking (19)
 
 | Procedure | Section | PDF | Lab |
 |---|---|---|---|
@@ -116,7 +133,7 @@ Rows link to the actual instructions. PDF numbers are viewer indices in the 509-
 | [Separate attacks from spectral changes](skills/fmp-complex-onsets/SKILL.md) | 6.1.4 | 339–340 |  |
 | [Disambiguate tempo levels](skills/fmp-pulse-levels/SKILL.md) | 6.2.1 | 340–343 |  |
 | [Measure periodicity with Fourier analysis](skills/fmp-fourier-tempogram/SKILL.md) | 6.2.2 | 343–345 |  |
-| [Estimate periodicity from lags](skills/fmp-autocorrelation-tempogram/SKILL.md) | 6.2.3 | 345–348 |  |
+| [Estimate periodicity from lags](skills/fmp-autocorrelation-tempogram/SKILL.md) | 6.2.3 | 345–348 | yes |
 | [Reconcile competing tempo estimates](skills/fmp-tempo-trajectory/SKILL.md) | 6.2.3 | 347–349 |  |
 | [Fold tempo octaves](skills/fmp-cyclic-tempogram/SKILL.md) | 6.2.4 | 349–352 |  |
 | [Recover a predominant local pulse](skills/fmp-local-pulse/SKILL.md) | 6.3.1.1 | 353–357 |  |
@@ -125,8 +142,12 @@ Rows link to the actual instructions. PDF numbers are viewer indices in the 509-
 | [Convert novelty into event times](skills/fmp-pick-onsets/SKILL.md) | 6.4.1 | 367–367 |  |
 | [Diagnose beat grid errors](skills/fmp-beat-grid-audit/SKILL.md) | 6.4.2 | 368–369 | yes |
 | [Choose a downbeat phase](skills/fmp-downbeat-phase/SKILL.md) | 6.4.3 | 369–370 |  |
+| [Update rectangular energy in constant time](skills/fmp-rolling-energy/SKILL.md) | 6 | 375–375 |  |
+| [Measure lag collisions on a tempo grid](skills/fmp-tempo-resolution/SKILL.md) | 6 | 376–376 |  |
+| [Verify beat scores by exhaustive search](skills/fmp-beat-score-audit/SKILL.md) | 6 | 376–377 |  |
+| [Bound beat predecessor search](skills/fmp-beat-search-band/SKILL.md) | 6 | 376–377 |  |
 
-## 7. Recording search and library identity (15)
+## 7. Recording search and library identity (18)
 
 | Procedure | Section | PDF | Lab |
 |---|---|---|---|
@@ -143,10 +164,13 @@ Rows link to the actual instructions. PDF numbers are viewer indices in the 509-
 | [Define what counts as the same song](skills/fmp-version-policy/SKILL.md) | 7.3.1 | 408–411 |  |
 | [Rank alternate versions by shared passages](skills/fmp-version-alignment/SKILL.md) | 7.3.2 | 412–417 |  |
 | [Evaluate ranked music retrieval](skills/fmp-retrieval-evaluation/SKILL.md) | 7.3.3 | 417–422 | yes |
+| [Measure retrieval sensitivity to ties](skills/fmp-ranking-ties/SKILL.md) | 7.3.3 | 418–419 |  |
+| [Shortlist recordings with chroma shingles](skills/fmp-shingle-search/SKILL.md) | 7.4.2 | 426–426 |  |
 | [Choose audio alignment boundaries](skills/fmp-alignment-boundaries/SKILL.md) | 7.4.4 | 428–429 |  |
 | [Rank candidates for a smart crate](skills/fmp-crate-retrieval/SKILL.md) | 7.4.5 | 430–430 |  |
+| [Prevent matches across recording boundaries](skills/fmp-search-boundaries/SKILL.md) | 7 | 434–435 |  |
 
-## 8. Source separation and melody (15)
+## 8. Source separation and melody (19)
 
 | Procedure | Section | PDF | Lab |
 |---|---|---|---|
@@ -165,3 +189,7 @@ Rows link to the actual instructions. PDF numbers are viewer indices in the 509-
 | [Reconstruct groups from fitted factors](skills/fmp-nmf-group-masks/SKILL.md) | 8.3.3.1 | 487–488 |  |
 | [Edit an isolated event with a preserved remainder](skills/fmp-event-edit-residual/SKILL.md) | 8.3.3.3 | 488–490 |  |
 | [Test source separation priors](skills/fmp-nmf-priors/SKILL.md) | 8.4.3 | 494–495 |  |
+| [Reserve ambiguous spectral bins for a residual](skills/fmp-hpss-residual/SKILL.md) | 8 | 501–501 |  |
+| [Size directional median filters in physical units](skills/fmp-median-span/SKILL.md) | 8 | 501–501 |  |
+| [Test whether an exact factorization identifies sources](skills/fmp-nmf-ambiguity/SKILL.md) | 8 | 502–502 |  |
+| [Decouple phase measurement from frame spacing](skills/fmp-phase-lag/SKILL.md) | 8 | 502–502 |  |

@@ -14,6 +14,7 @@ AREAS = ["Events, pitch and waveforms", "Sampling and spectra", "Alignment and s
          "Sections and repeats", "Harmony and chord models", "Onsets, tempo and beat tracking",
          "Recording search and library identity", "Source separation and melody"]
 FLOWS = {
+    "tempo": "spectral-onsets autocorrelation-tempogram fourier-tempogram pulse-levels tempo-trajectory beat-path beat-grid-audit",
     "sync": "signal-clock stft-clock spectral-onsets pulse-levels tempo-trajectory beat-path beat-grid-audit downbeat-phase",
     "previews": "signal-clock mono-fold waveform-overview spectrogram-scale stft-clock",
     "relink": "version-policy spectral-fingerprints fingerprint-offset duplicate-relink",
@@ -27,6 +28,11 @@ FLOWS = {
     "identify": "fingerprint-calibration spectral-fingerprints fingerprint-index landmark-pairs fingerprint-offset",
 }
 HINTS = {
+    "autocorrelation-tempogram": "periodicity lag autocorrelation estimate bpm novelty peaks",
+    "ranking-ties": "tied rank cutoff ranking ties",
+    "interference": "pulsating bass amplitude beating tones",
+    "propagation-delay": "mic speaker distance microphone delay",
+    "fft-workload": "FFT performance cost load workload",
     "spectral-fingerprints": "identify song recording short clip audio fingerprint fingerprinting shazam song detection",
     "chorus-candidates": "find chorus choruses hook repeated highlight",
     "tempo-trajectory": "detect estimate BPM song tempo detection changes drifting tempo variable tempo wobble",

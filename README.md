@@ -1,6 +1,6 @@
 # Music Processing Skills
 
-Diagnose a beat grid, verify a moved track before relinking it, build a waveform preview, or measure the quality of a song search. This toolkit pairs **124 task-specific skills** with a local runner, **11 workflows** and **15 numerical labs**. Use it from a terminal or an agent that reads SKILL.md files.
+Diagnose a beat grid, verify a moved track before relinking it, build a waveform preview, or measure the quality of a song search. This toolkit pairs **152 task-specific skills** with a local runner, **12 workflows** and **18 numerical labs**. Use it from a terminal or an agent that reads SKILL.md files.
 
 [Browse all procedures](CATALOG.md) · [Read the dispatcher](skills/music-processing/SKILL.md) · [See the source and coverage notes](COVERAGE.md)
 
@@ -32,11 +32,23 @@ JSON
 
 Each estimated beat is **17 ms late**, even though all four are within tolerance. Inspect the signed errors as well as the match rate. The input is a small numeric fixture. For your own data, use up to 2,048 ordered frames of nonnegative magnitudes, one nonnegative weight per bin, a shared output clock and independent reference beats. A positive change belongs to the later frame. The runner normalizes by the largest change, uses a fixed tempo prior and rejects flat input. It does not decode tracks, estimate audibility or make changes to a library.
 
+## When you don't know the tempo
+
+Run `python3 run.py flow tempo` for the procedure. Try the calculator with one onset-strength sample every 100 ms and a pulse every five frames.
+
+```sh
+python3 run.py lab autocorrelation-tempogram - <<'JSON'
+{"novelty":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0],"hop_ms":100,"min_bpm":60,"max_bpm":180}
+JSON
+```
+
+The strongest candidate is **120 BPM**. Half-time at 60 BPM also fits. The raw sum favors periods with more overlapping samples. Compare the reported means and check accents across several windows before choosing a pulse level. Flat input has no timing evidence.
+
 ## Choose the job
 
 | Command | What it does |
 |---|---|
-| `python3 run.py list --chapter 6` | Browse one topic. Omit the chapter to list all 124. |
+| `python3 run.py list --chapter 6` | Browse one topic. Omit the chapter to list all 152. |
 | `python3 run.py find "relink a moved track"` | Rank up to five procedures using English keywords. Inspect the selected procedure before applying it. |
 | `python3 run.py show duplicate-relink` | Read the steps, worked check, failure case, expected output and source location. |
 | `python3 run.py flow relink` | Print an ordered checklist and the evidence to collect at each step. |
@@ -44,7 +56,7 @@ Each estimated beat is **17 ms late**, even though all four are within tolerance
 | `python3 run.py lab fingerprint-offset` | Run a checked example and print its input shape, assumptions and result. |
 | `python3 run.py lab pitch-frequency '{"hz":220,"a4_hz":440}'` | Calculate a pitch from supplied measurements. Use `-` for JSON on stdin. |
 
-Available workflows are `sync`, `previews`, `relink`, `key`, `crates`, `phrases`, `align`, `chords`, `separate`, `midi` and `identify`. For example, use `relink` to distinguish a moved original from an edit that only shares an intro. Keep the old reference until the verification supports a safe replacement.
+Available workflows are `tempo`, `sync`, `previews`, `relink`, `key`, `crates`, `phrases`, `align`, `chords`, `separate`, `midi` and `identify`. For example, use `relink` to distinguish a moved original from an edit that only shares an intro. Keep the old reference until the verification supports a safe replacement.
 
 ## Use with Codex or Claude Code
 
