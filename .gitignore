@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+data/
+*.pdf
+*.png
+*.wav
+*.mp3
+*.mid
+*.midi
